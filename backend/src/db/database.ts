@@ -126,8 +126,9 @@ export function queryAll<T extends SqlRow = SqlRow>(sql: string, params: SqlPara
 
 export async function initDatabase() {
   if (!SQL) {
+    const wasmPath = resolve(__dirname, '../../node_modules/sql.js/dist');
     SQL = await initSqlJs({
-      locateFile: (file: string) => join(__dirname, '../../node_modules/sql.js/dist', file),
+      locateFile: (file: string) => join(wasmPath, file),
     });
   }
 
